@@ -10,6 +10,7 @@ import Gallery from './pages/Gallery';
 import Offerings from './pages/Offerings';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
+import AdminLogin from './pages/AdminLogin';
 import NotFound from './pages/NotFound';
 import BackToTop from './components/BackToTop';
 import { initLenis, destroyLenis, scrollToTop } from './lib/lenis';
@@ -41,18 +42,22 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+function SiteChrome() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname === '/admin';
   return (
-    <BrowserRouter basename="/lourde-matha-website">
+    <>
       <SmoothScroll />
       <ScrollToTop />
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-5 focus:py-3 focus:font-display focus:text-[12px] focus:font-bold focus:uppercase focus:tracking-[0.18em] focus:text-maroon-deep"
-      >
-        Skip to content
-      </a>
-      <Navbar />
+      {!isAdmin && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-5 focus:py-3 focus:font-display focus:text-[12px] focus:font-bold focus:uppercase focus:tracking-[0.18em] focus:text-maroon-deep"
+        >
+          Skip to content
+        </a>
+      )}
+      {!isAdmin && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -62,10 +67,19 @@ export default function App() {
         <Route path="/offerings" element={<Offerings />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/admin" element={<AdminLogin />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
-      <BackToTop />
+      {!isAdmin && <Footer />}
+      {!isAdmin && <BackToTop />}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter basename="/lourde-matha-website">
+      <SiteChrome />
     </BrowserRouter>
   );
 }

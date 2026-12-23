@@ -32,6 +32,7 @@ export default {
       fontFamily: {
         display: ['Montserrat', 'system-ui', 'sans-serif'],
         sans: ['"Source Sans 3"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         malayalam: ['"Noto Serif Malayalam"', 'Georgia', 'serif'],
       },
       letterSpacing: {

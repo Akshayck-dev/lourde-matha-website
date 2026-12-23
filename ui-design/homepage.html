@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lourde Matha Church, Thalayanadu — Homepage UI Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --sky: #3d9bd6;
+    --blue: #1e6fa8;
+    --blue-dark: #186a96;
+    --navy: #0b2236;
+    --ink: #1e3a5c;
+    --muted: #6c757d;
+    --bg: #f7f9fc;
+    --panel: #eaf4fb;
+  }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; }
+  h1, h2, h3, .serif { font-family: 'Marcellus', Georgia, serif; font-weight: 400; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .btn { display: inline-block; padding: 14px 34px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-white { background: #fff; color: var(--blue); }
+  .btn-outline { border: 2px solid #fff; color: #fff; }
+  .ornament { color: var(--blue); letter-spacing: .5em; font-size: 13px; margin: 18px 0; }
+  .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+
+  /* Header */
+  header { background: #fff; border-bottom: 1px solid #e8eef4; }
+  .header-in { max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-name { font-family: 'Marcellus', serif; font-size: 22px; color: var(--ink); line-height: 1.1; }
+  .brand-sub { font-size: 10px; letter-spacing: .28em; color: var(--blue); font-weight: 700; }
+  nav { display: flex; gap: 34px; }
+  nav a { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  nav a.active { color: var(--blue); }
+  .lang { background: var(--blue); color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; }
+
+  /* Hero */
+  .hero { position: relative; height: 640px; overflow: hidden; }
+  .hero img.bg { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11,34,54,.45), rgba(11,34,54,.55)); }
+  .hero-in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 0 24px; }
+  .hero h1 { font-size: 54px; }
+  .hero p { margin-top: 16px; font-size: 17px; color: rgba(255,255,255,.92); max-width: 640px; }
+  .hero-btns { margin-top: 34px; display: flex; gap: 16px; }
+  .dots { margin-top: 44px; display: flex; gap: 8px; }
+  .dots span { width: 26px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.45); }
+  .dots span.on { background: #fff; }
+
+  /* Ticker */
+  .ticker { display: flex; background: var(--blue); color: #fff; }
+  .ticker-label { background: var(--navy); padding: 13px 26px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .ticker-items { padding: 13px 26px; font-size: 14px; white-space: nowrap; overflow: hidden; }
+  .ticker-items b { color: #bfe3f5; font-weight: 400; margin: 0 18px; }
+
+  /* Welcome */
+  .welcome { padding: 72px 0 40px; }
+  .welcome-grid { display: grid; grid-template-columns: 460px 1fr; gap: 64px; align-items: start; }
+  .welcome-img { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 44px rgba(30,58,92,.18); }
+  .welcome-img img { width: 100%; height: 560px; object-fit: cover; display: block; }
+  .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 74px; height: 74px; border-radius: 50%; background: rgba(30,111,168,.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; padding-left: 5px; }
+  .badge90 { position: absolute; left: 18px; bottom: 18px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 999px; }
+  .welcome h2 { font-size: 40px; line-height: 1.15; color: var(--ink); margin-top: 12px; }
+  .welcome h2 .cross { color: var(--blue); }
+  .welcome .sub { font-size: 19px; color: var(--blue); font-family: 'Marcellus', serif; margin-top: 10px; }
+  .welcome p.body { color: #43566e; font-size: 15.5px; line-height: 1.75; margin-top: 6px; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+  .feature { background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 24px 22px; text-align: center; box-shadow: 0 8px 24px rgba(30,58,92,.06); }
+  .feature .ic { font-size: 28px; color: var(--blue); }
+  .feature h4 { color: var(--blue); font-size: 15px; margin-top: 10px; }
+  .feature p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-top: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  .stat { background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 20px 22px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(30,58,92,.06); }
+  .stat .ic { font-size: 24px; color: var(--blue); }
+  .stat b { display: block; font-size: 16px; color: var(--blue); }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  /* Vicar */
+  .vicar { background: var(--bg); padding: 72px 0; margin-top: 40px; }
+  .vicar-grid { display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: center; }
+  .vicar-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px rgba(30,58,92,.12); text-align: center; padding-bottom: 26px; }
+  .vicar-card img { width: 100%; height: 380px; object-fit: cover; object-position: top; display: block; }
+  .vicar-card h3 { font-size: 19px; margin-top: 20px; letter-spacing: .02em; }
+  .vicar-card p { color: var(--muted); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin-top: 6px; }
+  .vicar h2 { font-size: 30px; color: var(--blue); letter-spacing: .04em; }
+  .vicar p.body { color: #43566e; font-size: 15.5px; line-height: 1.85; margin-top: 18px; }
+
+  /* Mass timings */
+  .mass { padding: 72px 0; text-align: center; background: #fff; }
+  .mass h2 { font-size: 34px; color: var(--blue); }
+  .mass .note { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .mass-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; text-align: center; }
+  .mass-card { background: #fff; border: 1px solid #e8eef4; border-radius: 16px; padding: 36px 24px; box-shadow: 0 10px 28px rgba(30,58,92,.07); }
+  .mass-card .ic { font-size: 30px; color: var(--blue); }
+  .mass-card h3 { font-size: 19px; margin-top: 14px; color: var(--ink); }
+  .mass-card p { color: var(--muted); font-size: 14.5px; line-height: 1.9; margin-top: 8px; }
+  .mass .btn { margin-top: 36px; }
+
+  /* Administration */
+  .admin { padding: 0 0 72px; }
+  .admin-panel { background: var(--panel); border-radius: 26px; padding: 56px 48px; text-align: center; }
+  .admin-panel h2 { font-size: 34px; color: var(--blue); }
+  .admin-panel .note { color: #43566e; font-size: 15px; line-height: 1.7; max-width: 640px; margin: 10px auto 0; }
+  .admin-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 40px; }
+  .admin-card { border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #2a7fb5, #0d4266); color: #fff; text-align: center; box-shadow: 0 12px 28px rgba(30,58,92,.18); }
+  .admin-card img { width: 100%; height: 190px; object-fit: cover; object-position: top; display: block; }
+  .admin-card .avatar { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(180deg, #3d9bd6, #1e6fa8); }
+  .admin-card .info { padding: 18px 12px 20px; }
+  .admin-card .role { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #bfe3f5; font-weight: 700; }
+  .admin-card .name { font-size: 14.5px; font-weight: 700; margin-top: 7px; line-height: 1.4; }
+  .admin .btn { margin-top: 36px; }
+
+  /* News */
+  .news { padding: 8px 0 72px; }
+  .news-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .news-head h2 { font-size: 38px; color: var(--ink); }
+  .news-head h2 span { color: var(--blue); }
+  .news-head .sub { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .feature-news { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: 36px; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(30,58,92,.12); }
+  .feature-news img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block; }
+  .feature-news .txt { background: #fff8ec; padding: 48px 44px; border-left: 5px solid #d9a441; }
+  .tag { display: inline-block; background: #d9a441; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .18em; padding: 6px 14px; border-radius: 999px; }
+  .feature-news h3 { font-size: 30px; color: var(--ink); margin-top: 18px; line-height: 1.25; }
+  .feature-news p { color: #5a6b80; font-size: 15px; line-height: 1.75; margin-top: 14px; }
+  .feature-news .btn { margin-top: 26px; }
+  .news-dots { display: flex; gap: 8px; justify-content: center; margin-top: 30px; }
+  .news-dots span { width: 10px; height: 10px; border-radius: 50%; background: #c9d8e4; }
+  .news-dots span.on { background: var(--blue); }
+
+  /* Gallery */
+  .gallery { padding: 8px 0 72px; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .gallery-head h2 { font-size: 34px; color: var(--ink); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+  .gallery-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 12px 28px rgba(30,58,92,.12); }
+
+  /* Visit CTA */
+  .visit { position: relative; padding: 96px 0; text-align: center; overflow: hidden; }
+  .visit img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .visit::after { content: ""; position: absolute; inset: 0; background: rgba(11,34,54,.72); }
+  .visit-in { position: relative; z-index: 2; color: #fff; }
+  .visit h2 { font-size: 42px; }
+  .visit p { color: rgba(255,255,255,.85); font-size: 16px; max-width: 620px; margin: 16px auto 0; line-height: 1.7; }
+  .visit-btns { margin-top: 32px; display: flex; gap: 16px; justify-content: center; }
+
+  /* Footer */
+  footer { background: linear-gradient(180deg, #2a8fd0, #1e6fa8); color: #fff; }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 48px; padding: 64px 0 48px; }
+  .foot-grid h4 { font-size: 15px; letter-spacing: .06em; margin-bottom: 18px; }
+  .foot-grid p, .foot-grid a { color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.8; text-decoration: none; display: block; }
+  .foot-grid a { margin-bottom: 8px; }
+  .socials { display: flex; gap: 10px; margin-top: 18px; }
+  .socials span { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .bottom { background: var(--navy); color: rgba(255,255,255,.75); font-size: 13px; text-align: center; padding: 18px; }
+  .bottom b { color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#1e6fa8" stroke-width="1.6"/><path d="M24 12v24M16 20h16" stroke="#1e6fa8" stroke-width="2" stroke-linecap="round"/></svg>
+      <div>
+        <div class="brand-name">Lourde Matha Church</div>
+        <div class="brand-sub">THALAYANADU &nbsp;•&nbsp; EST. 1935</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">HOME</a><a href="#">ABOUT US</a><a href="#">ADMINISTRATION</a><a href="#">MINISTRIES</a><a href="#">GALLERY</a><a href="#">CONTACT US</a>
+    </nav>
+    <span class="lang">EN &nbsp;▾</span>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bg" src="../src/assets/images/live-hero-slide3-interior.jpg" alt="Sanctuary of Lourde Matha Church">
+  <div class="hero-in">
+    <h1>Under Her Mantle of Grace</h1>
+    <p>Generations have lit a candle here and found comfort in our Mother's intercession.</p>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="#">Parish Life</a>
+      <a class="btn btn-outline" href="#">Gallery</a>
+    </div>
+    <div class="dots"><span></span><span></span><span class="on"></span><span></span></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-label">🔔 Notifications</div>
+  <div class="ticker-items">Sunday Bulletin — download this week's parish bulletin <b>✦</b> Feast of Our Lady of Lourdes celebrated every February <b>✦</b> Holy Mass: Sunday 7:00 &amp; 9:30 AM · Mon–Fri 6:30 AM · Saturday 6:45 AM</div>
+</div>
+
+<section class="welcome">
+  <div class="wrap">
+    <div class="welcome-grid">
+      <div class="welcome-img">
+        <img src="../src/assets/images/live-gallery-real-01-sm.jpg" alt="Lourde Matha Church, Thalayanadu">
+        <div class="play">▶</div>
+        <div class="badge90">90+ Years of Faith</div>
+      </div>
+      <div>
+        <div class="eyebrow">Welcome to Lourde Matha Church</div>
+        <h2><span class="cross">✝</span> Nine Decades of Faith in Thalayanadu</h2>
+        <div class="sub">A Catholic parish under the patronage of Our Lady of Lourdes</div>
+        <div class="ornament">✦ &nbsp;✦ &nbsp;✦</div>
+        <p class="body">Established on 26 October 1935, Lourde Matha Church stands on the Kolapra–Thalayanadu Road in the heart of Idukki district. For over ninety years, this parish has been the spiritual home of the Catholic families of Thalayanadu — a place where faith is handed down from generation to generation, and where all are welcome to pray.</p>
+        <div class="features">
+          <div class="feature"><div class="ic">⛪</div><h4>Catholic Parish</h4><p>Rooted in the faith and traditions of the Catholic Church since 1935.</p></div>
+          <div class="feature"><div class="ic">✝</div><h4>Daily Holy Mass</h4><p>Holy Mass every morning, with two Sunday celebrations for the whole parish.</p></div>
+        </div>
+        <div style="margin-top:30px"><a class="btn btn-blue" href="#">Read More About Us</a></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="ic">◷</span><div><b>90+ Years</b><span>Of Faith</span></div></div>
+      <div class="stat"><span class="ic">⛪</span><div><b>Est. 1935</b><span>Parish</span></div></div>
+      <div class="stat"><span class="ic">◔</span><div><b>Open Daily</b><span>6 AM – 8 PM</span></div></div>
+      <div class="stat"><span class="ic">📍</span><div><b>Idukki</b><span>Kerala</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="vicar">
+  <div class="wrap">
+    <div class="vicar-grid">
+      <div class="vicar-card">
+        <img src="../src/assets/images/live-vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel">
+        <h3>V. REV. FR ALEX THANNIKUNNEL</h3>
+        <p>Vicar</p>
+      </div>
+      <div>
+        <h2>MESSAGE FROM FR. VICAR</h2>
+        <p class="body">Dear brothers and sisters in Christ, welcome to Lourde Matha Church, Thalayanadu. For ninety years, this parish has been a home of prayer for the families of this region, gathered around the Holy Eucharist and under the loving protection of Our Lady of Lourdes.</p>
+        <p class="body">Whether you are a parishioner or a visitor passing through, you are welcome here — to pray, to find peace, and to grow in faith together as one parish family. May Our Lady of Lourdes intercede for you and your loved ones, and may the Lord bless you abundantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mass">
+  <div class="wrap">
+    <h2>Holy Mass Timings</h2>
+    <div class="ornament">✦ &nbsp;✦ &nbsp;✦</div>
+    <p class="note">The church is open daily from 6:00 AM to 8:00 PM</p>
+    <div class="mass-cards">
+      <div class="mass-card"><div class="ic">☀</div><h3>Sunday</h3><p>Holy Mass — 7:00 AM<br>Holy Mass — 9:30 AM</p></div>
+      <div class="mass-card"><div class="ic">▦</div><h3>Monday – Friday</h3><p>Holy Mass — 6:30 AM</p></div>
+      <div class="mass-card"><div class="ic">▦</div><h3>Saturday</h3><p>Holy Mass — 6:45 AM</p></div>
+    </div>
+    <a class="btn btn-blue" href="#">View Full Worship Schedule</a>
+  </div>
+</section>
+
+<section class="admin">
+  <div class="wrap">
+    <div class="admin-panel">
+      <h2>Parish Administration</h2>
+      <div class="ornament">✦ &nbsp;✦ &nbsp;✦</div>
+      <p class="note">Lourde Matha Church is guided by our Vicar and the parish council, under the Thodupuzha Forane in the Syro-Malabar Eparchy of Kothamangalam.</p>
+      <div class="admin-cards">
+        <div class="admin-card"><img src="../src/assets/images/live-vicar-fr-alex-diocese.jpg" alt="Vicar"><div class="info"><div class="role">Vicar</div><div class="name">V. Rev. Fr Alex Thannikunnel</div></div></div>
+        <div class="admin-card"><div class="avatar">👤</div><div class="info"><div class="role">Assistant Vicar</div><div class="name">Assistant Parish Priest</div></div></div>
+        <div class="admin-card"><div class="avatar">👤</div><div class="info"><div class="role">Office Secretary</div><div class="name">Parish Office</div></div></div>
+        <div class="admin-card"><div class="avatar">👤</div><div class="info"><div class="role">Kappiyar</div><div class="name">Sacristan</div></div></div>
+        <div class="admin-card"><div class="avatar">👤</div><div class="info"><div class="role">Kaikkarans</div><div class="name">Parish Trustees</div></div></div>
+      </div>
+      <a class="btn btn-blue" href="#">Meet the Parish Administration</a>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div class="news-head">
+      <div>
+        <div class="eyebrow">—&nbsp; Stay Updated</div>
+        <h2>News &amp; <span>Events</span></h2>
+        <p class="sub">Parish news, celebrations, announcements and upcoming events</p>
+      </div>
+      <a class="btn btn-blue" href="#">View All News &nbsp;→</a>
+    </div>
+    <div class="feature-news">
+      <img src="../src/assets/images/live-hero-slide2-facade.jpg" alt="Lourde Matha Church">
+      <div class="txt">
+        <span class="tag">● &nbsp;MEDIA</span>
+        <h3>Perunnal Celebrations on YouTube</h3>
+        <p>Relive our recent Perunnal celebrations — watch the live stream and highlights on our YouTube channel, now in the parish gallery.</p>
+        <a class="btn btn-blue" href="#">▶ &nbsp;Watch Videos</a>
+      </div>
+    </div>
+    <div class="news-dots"><span class="on"></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <div class="eyebrow">Moments</div>
+        <h2>Parish Gallery</h2>
+      </div>
+      <a class="btn btn-blue" href="#">View Full Gallery</a>
+    </div>
+    <div class="gallery-grid">
+      <img src="../src/assets/images/live-gallery-real-01-sm.jpg" alt="Church exterior">
+      <img src="../src/assets/images/live-hero-slide3-interior.jpg" alt="Sanctuary">
+      <img src="../src/assets/images/live-gallery-real-14-sm.jpg" alt="Our Lady of Lourdes">
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <img class="bg" src="../src/assets/images/live-hero-desktop-church.jpg" alt="">
+  <div class="visit-in wrap">
+    <h2>Come, Visit &amp; Pray With Us</h2>
+    <p>The doors of Lourde Matha Church are open every day. Join us for Holy Mass, light a candle for someone you love, and be part of our parish family.</p>
+    <div class="visit-btns">
+      <a class="btn btn-white" href="#">Get Directions</a>
+      <a class="btn btn-outline" href="#">Call the Parish</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="1.6"/><path d="M24 12v24M16 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><div style="font-family:'Marcellus',serif;font-size:20px">Lourde Matha Church</div><div style="font-size:10px;letter-spacing:.24em;opacity:.8">THALAYANADU • EST. 1935</div></div>
+        </div>
+        <p style="margin-top:18px">A Catholic parish at Thalayanadu, Idukki — serving the faithful under the patronage of Our Lady of Lourdes since 1935.</p>
+        <div class="socials"><span>f</span><span>▶</span><span>◎</span></div>
+      </div>
+      <div>
+        <h4>About Us</h4>
+        <a href="#">History</a><a href="#">Our Patroness</a><a href="#">Worship Schedule</a><a href="#">Administration</a>
+      </div>
+      <div>
+        <h4>Ministries</h4>
+        <a href="#">All Ministries</a><a href="#">Holy Eucharist</a><a href="#">Sacraments</a><a href="#">Catechism</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Kolapra – Thalayanadu Rd, Idukki, Kerala 685585</p>
+        <p>📞 +91 4862 258 257</p>
+        <p>◷ Open daily · 6:00 AM – 8:00 PM</p>
+        <p>✦ Established 26 October 1935</p>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">© 2026 Lourde Matha Church, Thalayanadu. All Rights Reserved. &nbsp;·&nbsp; Powered by <b>Webapp Orbis</b></div>
+</footer>
+
+</body>
+</html>
